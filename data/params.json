@@ -1,0 +1,10 @@
+[
+  {
+    "id": 1,
+    "mill_weight": 50,
+    "water_speed": 30,
+    "material_feed_rate": 10,
+    "water_material_ratio": 3,
+    "timestamp": "2026-05-31T02:53:29.247Z"
+  }
+]

@@ -1,0 +1,18 @@
+[
+  {
+    "id": 1,
+    "fineness": 120.5,
+    "yield_rate": 75.3,
+    "pulp_volume": 2.5,
+    "viscosity": 45.2,
+    "water_content": 65,
+    "stone_wear": 8.5,
+    "particle_d10": 15.3,
+    "particle_d50": 51,
+    "particle_d90": 127.5,
+    "mill_weight": 70,
+    "water_speed": 40,
+    "grind_time": 60.5,
+    "timestamp": "2026-05-31T02:11:40.176Z"
+  }
+]

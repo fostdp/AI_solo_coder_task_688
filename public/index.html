@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>古代石碾制浆模拟器</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🏯 古代石碾制浆模拟器</h1>
+        <div class="main-content">
+            <div class="left-column">
+                <div class="canvas-container">
+                    <canvas id="millCanvas" width="800" height="600"></canvas>
+                </div>
+                <div class="chart-row">
+                    <div class="chart-box">
+                        <h4>出浆率-水料比曲线</h4>
+                        <canvas id="yieldChart" width="380" height="220"></canvas>
+                    </div>
+                    <div class="chart-box">
+                        <h4>细度-水料比曲线</h4>
+                        <canvas id="finenessChart" width="380" height="220"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="control-panel">
+                <div class="panel-section">
+                    <h3>⚙️ 工艺参数控制</h3>
+                    <div class="control-group">
+                        <label>碾轮重量: <span id="weightValue">50</span> kg</label>
+                        <input type="range" id="weightSlider" min="20" max="100" value="50" step="1">
+                        <div class="param-desc">碾轮越重，研磨越充分</div>
+                    </div>
+                    <div class="control-group">
+                        <label>加水速度: <span id="waterValue">30</span> L/min</label>
+                        <input type="range" id="waterSlider" min="10" max="80" value="30" step="1">
+                        <div class="param-desc">加水越多，出浆率越高</div>
+                    </div>
+                    <div class="control-group">
+                        <label>下料速度: <span id="feedValue">10</span> kg/h</label>
+                        <input type="range" id="feedSlider" min="5" max="30" value="10" step="1">
+                        <div class="param-desc">水料比 = 加水速度 / 下料速度</div>
+                    </div>
+                    <div class="button-group">
+                        <button id="startBtn" class="btn btn-primary">▶ 开始研磨</button>
+                        <button id="stopBtn" class="btn btn-secondary">⏹ 停止</button>
+                        <button id="resetBtn" class="btn btn-warning">↺ 重置</button>
+                    </div>
+                </div>
+                <div class="panel-section">
+                    <h3>📊 实时数据</h3>
+                    <div class="data-display">
+                        <div class="data-item"><span class="label">水料比:</span><span class="value" id="waterRatio">3.00</span><span class="unit">:1</span></div>
+                        <div class="data-item"><span class="label">豆浆细度:</span><span class="value" id="fineness">0</span><span class="unit">目</span></div>
+                        <div class="data-item"><span class="label">出浆率:</span><span class="value" id="yieldRate">0</span><span class="unit">%</span></div>
+                        <div class="data-item"><span class="label">浆液体积:</span><span class="value" id="pulpVolume">0</span><span class="unit">L</span></div>
+                        <div class="data-item"><span class="label">浆液粘度:</span><span class="value" id="viscosity">0</span><span class="unit">mPa·s</span></div>
+                        <div class="data-item"><span class="label">含水量:</span><span class="value" id="waterContent">0</span><span class="unit">%</span></div>
+                        <div class="data-item"><span class="label">研磨效率:</span><span class="value" id="millEfficiency">100</span><span class="unit">%</span></div>
+                        <div class="data-item"><span class="label">石磨磨损:</span><span class="value" id="stoneWear">0</span><span class="unit">%</span></div>
+                        <div class="data-item"><span class="label">粒径D50:</span><span class="value" id="particleD50">0</span><span class="unit">μm</span></div>
+                        <div class="data-item"><span class="label">研磨时间:</span><span class="value" id="grindTime">0</span><span class="unit">s</span></div>
+                    </div>
+                </div>
+                <div class="panel-section">
+                    <h3>🧪 出浆分析</h3>
+                    <button id="analysisBtn" class="btn btn-analysis">分析当前浆样</button>
+                    <div id="analysisResult" class="analysis-result"></div>
+                </div>
+                <div class="panel-section">
+                    <h3>💾 数据快照</h3>
+                    <button id="snapshotBtn" class="btn btn-success">保存当前状态</button>
+                    <div id="snapshotList" class="snapshot-list">
+                        <div class="empty-text">暂无快照记录</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="legend">
+            <div class="legend-item"><span class="legend-color bean"></span> 豆料</div>
+            <div class="legend-item"><span class="legend-color pulp"></span> 浆液</div>
+            <div class="legend-item"><span class="legend-color stone"></span> 石碾</div>
+            <div class="legend-item"><span class="legend-color water"></span> 水流</div>
+        </div>
+    </div>
+    <script src="ancient-food-processing.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
